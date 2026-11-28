@@ -6,7 +6,15 @@
 <title>Правила монтажа · гайд Юрия Зайцева</title>
 <meta name="description" content="Как монтировать рилсы с нейросетью: пошаговая инструкция и скилл монтажёра рилс Юрия Зайцева.">
 <meta name="robots" content="noindex">
-<script src="https://telegram.org/js/telegram-web-app.js"></script>
+<script>
+/* Библиотека Telegram нужна только внутри Mini App. В обычном браузере она не загружается:
+   telegram.org из России может не отвечать, а скрипт в начале страницы не давал ей показаться. */
+window.tgReady=function(){};
+if(window.TelegramWebviewProxy||/tgWebApp/.test(location.hash)){
+  var s=document.createElement('script');s.src='https://telegram.org/js/telegram-web-app.js';s.async=true;
+  s.onload=function(){window.tgReady();};document.head.appendChild(s);
+}
+</script>
 <style>
 @font-face{font-family:Druk;src:url(assets/DrukCyr-Heavy.ttf)}
 @font-face{font-family:Hand;src:url(assets/Caveat-VF.ttf)}
@@ -361,8 +369,9 @@ function place(){const w=demo.clientWidth;orns.forEach((o,i)=>{const s=spots[(i*
 new IntersectionObserver(es=>{if(es[0].isIntersecting){orns.forEach(o=>o.classList.add('in','live'));place();
   if(!matchMedia('(prefers-reduced-motion: reduce)').matches)setInterval(place,1800);}},{threshold:.4}).observe(demo);
 /* Telegram Mini App */
-const tg=window.Telegram&&Telegram.WebApp;
-if(tg&&tg.initData){tg.ready();tg.expand();tg.setHeaderColor&&tg.setHeaderColor('#EAE3D2');tg.setBackgroundColor&&tg.setBackgroundColor('#EAE3D2');}
+window.tgReady=function(){const tg=window.Telegram&&Telegram.WebApp;
+  if(tg&&tg.initData){tg.ready();tg.expand();tg.setHeaderColor&&tg.setHeaderColor('#EAE3D2');tg.setBackgroundColor&&tg.setBackgroundColor('#EAE3D2');}};
+window.tgReady();
 </script>
 </body>
 </html>
