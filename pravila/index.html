@@ -337,6 +337,9 @@ document.querySelectorAll('.map li').forEach(li=>li.classList.toggle('here',li.d
 /* ссылки на архивы: впишите после загрузки на файлообменник */
 const LINKS={editor:'https://drive.google.com/file/d/1CsLdmBJrp3N_nDPSCVcQ2QzgWJU1pAq_/view?usp=sharing',effects:'',sounds:''};
 document.querySelectorAll('[data-link]').forEach(a=>{const u=LINKS[a.dataset.link];if(u){a.href=u;a.removeAttribute('aria-disabled');}});
+/* отметка открытия гайда для статистики бота: код из ссылки ?c=... */
+const oc=new URLSearchParams(location.search).get('c');
+if(oc&&/^[a-z0-9]{4,32}$/.test(oc)){try{fetch('https://directorz-bot.directorz-bot.workers.dev/o?g=pravila&c='+oc,{mode:'no-cors',keepalive:true}).catch(()=>{});}catch(e){}}
 /* копирование */
 document.querySelectorAll('.copy').forEach(b=>b.addEventListener('click',()=>{
   const t=b.parentElement.querySelector('.prompt').innerText;
