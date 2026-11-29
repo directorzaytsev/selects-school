@@ -1,0 +1,438 @@
+<!doctype html>
+<html lang="ru" data-v="sound">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Звук · гайд Юрия Зайцева</title>
+<meta name="description" content="Саунд-дизайн рилс нейросетью: таблица звуков, пять шагов из ролика и подборка звуков Юрия Зайцева.">
+<meta name="robots" content="noindex">
+<script>
+/* Библиотека Telegram нужна только внутри Mini App. В обычном браузере она не загружается:
+   telegram.org из России может не отвечать, а скрипт в начале страницы не давал ей показаться. */
+window.tgReady=function(){};
+if(window.TelegramWebviewProxy||/tgWebApp/.test(location.hash)){
+  var s=document.createElement('script');s.src='https://telegram.org/js/telegram-web-app.js';s.async=true;
+  s.onload=function(){window.tgReady();};document.head.appendChild(s);
+}
+</script>
+<style>
+@font-face{font-family:Druk;src:url(assets/DrukCyr-Heavy.ttf)}
+@font-face{font-family:Hand;src:url(assets/Caveat-VF.ttf)}
+:root{--paper:#EAE3D2;--slip:#DFD5BF;--ink:#1F1B16;--ink-2:#6B6152;--yellow:#F5C518;--col:520px;--step:steps(6,end)}
+*{box-sizing:border-box;margin:0;padding:0}
+html{background:var(--paper)}
+body{color:var(--ink);font:17px/1.5 "Helvetica Neue",Helvetica,Arial,sans-serif;-webkit-font-smoothing:antialiased;overflow-x:hidden;
+  background:url(assets/paper_light.jpg) center top/100% auto repeat-y var(--paper)}
+main{max-width:var(--col);margin:0 auto;padding:0 24px 64px}
+.test{position:fixed;top:10px;right:10px;z-index:20;font:600 10px/1 "Helvetica Neue";letter-spacing:.1em;background:#b8332a;color:#fff;padding:6px 8px}
+.rubric{font-weight:300;font-style:italic;text-transform:uppercase;letter-spacing:-.01em;font-size:13px;color:var(--ink-2)}
+h1,h2{font-family:Druk;font-weight:400;text-transform:uppercase;line-height:.88;letter-spacing:.005em}
+h1{font-size:clamp(56px,16vw,96px)}
+h2{font-size:clamp(38px,10.5vw,52px);margin-top:10px}
+h3{font:400 26px/1 Druk;text-transform:uppercase;letter-spacing:.01em}
+.hand{font-family:Hand;font-variation-settings:"wght" 700;font-size:clamp(60px,17vw,96px);line-height:.9;display:inline-block;transform:rotate(-3deg)}
+mark{background:linear-gradient(transparent 52%,var(--yellow) 52%,var(--yellow) 92%,transparent 92%);color:inherit;padding:0 .06em}
+.lead{margin-top:14px;max-width:30em}
+p+p{margin-top:10px}
+/* обложка */
+.cover{position:relative;padding-top:56px}
+.cover .rubric{margin-bottom:22px}
+.cover-row{display:grid;grid-template-columns:1fr 42%;align-items:start;gap:4px;margin-top:18px}
+.cover .crow{width:118%;max-width:230px;margin:-6px -26px 0 0;justify-self:end}
+/* вложение выпуска */
+.gift{position:relative;margin-top:36px;background:var(--ink);color:var(--paper);padding:24px 22px 24px;transform:rotate(-.6deg);
+  box-shadow:0 16px 28px -14px rgba(40,30,15,.6)}
+.gift .rubric{color:#cbbf9f}
+.gift h3{margin-top:8px;font-size:30px}
+.gift p{margin-top:10px;font-size:15.5px}
+.gift ul{margin:12px 0 0 18px;font-size:15px}
+.gift li+li{margin-top:4px}
+.dl{display:inline-block;margin-top:18px;font:400 22px/1 Druk;letter-spacing:.03em;text-transform:uppercase;text-decoration:none;
+  background:var(--yellow);color:var(--ink);padding:13px 18px 11px}
+.dl[aria-disabled=true]{opacity:.55;pointer-events:none}
+.gift .small{font-size:13px;color:#cbbf9f;margin-top:12px}
+/* карта серии */
+.map{padding:44px 0 6px}
+.map ol{list-style:none;margin-top:12px}
+.map li{display:grid;grid-template-columns:2.2em 1fr auto;gap:8px;align-items:baseline;padding:10px 0;border-top:1px solid rgba(31,27,22,.12);font-size:15.5px}
+.map li b{font:400 22px/1 Druk}
+.map li em{font-style:normal;font-size:13px;color:var(--ink-2)}
+.map li.here{background:linear-gradient(transparent 0,transparent 100%)}
+.map li.here span{font-weight:600}
+.map li.here em{color:var(--ink);font-weight:600}
+/* что понадобится */
+.need{padding:40px 0 10px}
+.need ul{list-style:none;margin-top:14px}
+.need li{display:grid;grid-template-columns:9.5em 1fr;gap:10px;padding:10px 0;border-top:1px solid rgba(31,27,22,.12);font-size:15.5px}
+.need li b{font-weight:600}
+.need li b a{color:inherit;text-decoration:underline;text-decoration-thickness:1px;text-underline-offset:3px}
+.need .slip{margin-top:18px}
+/* шаги */
+.step{position:relative;padding-top:84px}
+.step .lead{max-width:22em}
+.step.r .lead{max-width:60%}
+.step.l{padding-top:170px}
+.art{position:absolute;pointer-events:none;width:180px}
+.slip{position:relative;margin-top:22px;background:var(--slip);padding:22px 20px 20px;
+  box-shadow:0 1px 0 rgba(255,255,255,.4) inset,0 14px 26px -12px rgba(60,45,25,.45);transform:rotate(-.5deg)}
+.slip.alt{transform:rotate(.4deg)}
+.slip .rubric{font-size:11.5px;margin-bottom:8px}
+.slip .prompt{font-size:15.5px;line-height:1.55;white-space:pre-line}
+.slip ol{margin:8px 0 0 20px;font-size:15px}
+.slip ol li+li{margin-top:4px}
+.copy{margin-top:16px;font:400 20px/1 Druk;letter-spacing:.03em;text-transform:uppercase;background:var(--yellow);color:var(--ink);border:0;padding:11px 16px 9px;cursor:pointer}
+.copy:focus-visible,a:focus-visible{outline:2px solid var(--ink);outline-offset:3px}
+.note{margin-top:14px;font-size:14px;color:var(--ink-2);max-width:27em}
+.note a{color:var(--ink)}
+.lock{margin-top:18px;padding:14px 16px;border-left:3px solid var(--yellow);background:rgba(223,213,191,.6);font-size:15px}
+.lock b{font-weight:600}
+.capdemo{position:relative;height:140px;margin:24px 0 0;display:flex;align-items:center;justify-content:center}
+.capdemo span{font-weight:300;font-style:italic;text-transform:uppercase;font-size:30px;letter-spacing:-.02em}
+.orn{position:absolute;width:50px}
+/* финал */
+.end{position:relative;padding-top:96px}
+.end .bell{position:absolute;right:-10px;top:40px;width:160px}
+.btn{display:inline-block;margin-top:22px;font:400 22px/1 Druk;letter-spacing:.03em;text-transform:uppercase;text-decoration:none;background:var(--ink);color:var(--paper);padding:14px 18px 12px}
+.links{margin-top:18px;font-size:14px;color:var(--ink-2)}
+.links a{color:var(--ink)}
+/* вырезки */
+.cut{filter:drop-shadow(0 10px 10px rgba(50,35,15,.28));opacity:0;transform:translate(var(--fx,30px),var(--fy,40px)) rotate(var(--fr,-14deg)) scale(.9)}
+.cut.in{opacity:1;transform:none;transition:transform .5s var(--step),opacity .5s var(--step)}
+.cut.in.live{animation:breathe var(--dur,3.2s) steps(16) infinite alternate}
+@keyframes breathe{0%{transform:translateY(0) rotate(0) scale(1)}100%{transform:translateY(var(--by,-5px)) rotate(var(--br,1.6deg)) scale(var(--bs,1.025))}}
+.bob{--dur:1.6s;--by:-8px;--br:-2deg}
+.slow{--dur:4.4s;--by:-3px;--br:.8deg;--bs:1.012}
+.from-l{--fx:-60px;--fy:10px;--fr:10deg}
+.from-r{--fx:60px;--fy:10px;--fr:-10deg}
+.from-top{--fx:0;--fy:-70px;--fr:8deg}
+@media (prefers-reduced-motion:reduce){.cut{opacity:1;transform:none}.cut.in,.cut.in.live{transition:none;animation:none}}
+/* акценты в тексте */
+b,strong{font-weight:700}
+em{font-style:italic}
+.red{color:#B8332A;font-weight:600}
+.tag{display:inline-block;font:400 15px/1 Druk;letter-spacing:.04em;text-transform:uppercase;background:var(--ink);color:var(--paper);padding:4px 7px 3px;margin-right:4px;vertical-align:2px}
+.prompt b{background:rgba(245,197,24,.55);font-weight:600;padding:0 .1em}
+.warn{margin-top:14px;font-size:14.5px;padding-left:14px;border-left:3px solid #B8332A;max-width:28em}
+.warn b{color:#B8332A}
+.mini{margin-top:12px;font-size:15px;max-width:27em}
+.slip ol li b{font-weight:700}
+/* вариант выпуска: показываем только своё вложение */
+[data-only]{display:none}
+html[data-v=rules] [data-only~=rules],html[data-v=effects] [data-only~=effects],html[data-v=sound] [data-only~=sound]{display:block}
+html[data-v=rules] [data-lock~=rules],html[data-v=effects] [data-lock~=effects],html[data-v=sound] [data-lock~=sound]{display:none}
+</style>
+</head>
+<body>
+<div class="test">ТЕСТ</div>
+<main>
+
+<!-- ОБЛОЖКА: общая для всей серии -->
+<section class="cover">
+  <p class="rubric">Монтаж рилс с нейросетью · гайд серии</p>
+  <div class="hand">Монтаж</div>
+  <h1>без<br>монтажки</h1>
+  <div class="cover-row">
+    <p class="lead">Так я монтирую свои рилсы: <b>снимаю, отдаю сырые дубли нейросети</b> и дальше только выбираю и правлю словами. Пройдите шаги <mark>по порядку</mark>, и эта система заработает у вас на компьютере.</p>
+    <img class="cut crow from-r" src="assets/acc_rules.png" alt="">
+  </div>
+
+  <!-- ВЛОЖЕНИЕ: своё в каждом выпуске -->
+  <div class="gift" data-only="rules">
+    <p class="rubric">в этом выпуске · кодовое слово «Правила»</p>
+    <h3>Мой скилл монтажёра рилс</h3>
+    <p>Это <b>мастер-скилл</b>, на котором держится вся система: он ведёт нейросеть от сырых дублей до готового таймлайна в DaVinci Resolve. Как его поставить и запустить, читайте в <b>шагах 4 и 5</b>.</p>
+    <a class="dl" href="#LINK_EDITOR" aria-disabled="true" data-link="editor">Скачать скилл</a>
+    <p class="small">Архив reels-editor-yuri-zaytsev.zip</p>
+  </div>
+  <div class="gift" data-only="effects">
+    <p class="rubric">в этом выпуске · кодовое слово «Эффекты»</p>
+    <h3>Мои эффекты, стилистика и скиллы</h3>
+    <p><b>10 эффектов</b> одним скиллом: орбита карточек, зум камеры, кипящий контур, выход из рамки, буквы-вырезки, выделение как в Figma, цифра за головой, пружинный интерфейс, LiDAR-скан и чертёж. Внутри <b>маска человека</b> для графики за головой и <b>мои правила вкуса</b>: какой эффект под какие слова и где ему место в кадре.</p>
+    <p>Ниже пять шагов из ролика с промптами и <b>ссылки на скиллы</b>: yt-dlp, FFmpeg, rembg, Remotion и HyperFrames. Установка эффектов в <b>шаге 6</b>.</p>
+    <a class="dl" href="#LINK_EFFECTS" aria-disabled="true" data-link="effects">Скачать эффекты</a>
+    <p class="small">Архив reels-effects-yuri-zaytsev.zip</p>
+  </div>
+  <div class="gift" data-only="sound">
+    <p class="rubric">в этом выпуске · кодовое слово «Звук»</p>
+    <h3>Мои звуки и скилл монтажёра</h3>
+    <p><b>49 звуков</b>, разложенных по функциям: клик, затвор, поп, райзер, вуш, клавиатура, бумага. Все под лицензией <b>CC0</b>: их можно ставить в любые ролики, в том числе коммерческие. Папки совпадают с таблицей звуков скилла, поэтому нейросеть сама поймёт, какой звук куда.</p>
+    <p>Вместе с ними <b>скилл монтажёра</b>, который расставит звуки и смонтирует ролик. Ниже пять шагов из ролика с промптами, установка в <b>шагах 4 и 7</b>.</p>
+    <a class="dl" href="#LINK_SOUNDS" aria-disabled="true" data-link="sounds">Скачать звуки</a>
+    <p class="small">Архив zvuki-yuri-zaytsev.zip</p>
+    <a class="dl" href="#LINK_EDITOR" aria-disabled="true" data-link="editor">Скачать скилл</a>
+    <p class="small">Архив reels-editor-yuri-zaytsev.zip</p>
+  </div>
+</section>
+
+
+<!-- ВЫПУСК 3: саунд-дизайн за пять шагов -->
+<section class="step r">
+  <img class="art cut from-r slow" src="assets/acc_sound.png" alt="" style="right:-14px;top:24px;width:150px">
+  <p class="rubric">выпуск 3 · звук за пять шагов</p>
+  <h2>Звук<br>по таблице</h2>
+  <p class="lead">Нейросеть ставит звук по таблице, где у каждого события на экране <mark>своя функция</mark>. Пропишите таблицу один раз, и дальше звук в каждом ролике расставляется сам. Пять шагов из ролика, к каждому готовый промпт.</p>
+
+  <div class="slip">
+    <p class="rubric">шаг 1 · таблица в правилах</p>
+    <p class="prompt">Запиши в правила монтажа таблицу звуков. Что-то появилось: <b>клик</b>. Склейка: <b>щелчок затвора</b>. Всплывает плашка: <b>поп</b>. Перед важным моментом: <b>райзер</b>, он заканчивается точно на моменте. Наезд камеры: <b>вуш</b>, пик на моменте. Печатается текст: <b>клавиатура</b>. Бумага и вырезки: <b>шорох бумаги</b>.</p>
+    <button class="copy">Скопировать</button>
+  </div>
+
+  <div class="slip alt">
+    <p class="rubric">шаг 2 · список событий</p>
+    <p class="prompt">При сборке графики составь список всех событий на экране: время, что произошло, функция звука и <b>причина, зачем здесь звук</b>. Ставь звук вдвое реже, чем хочется, тяжёлые трейлерные бумы не используй. Пришли список <b>до того, как сводить</b>.</p>
+    <button class="copy">Скопировать</button>
+  </div>
+
+  <div class="slip">
+    <p class="rubric">шаг 3 · точно в момент</p>
+    <p class="prompt">Расшифруй речь через <b>Whisper</b> с таймкодом каждого слова. Звук ставь по этим таймкодам: клик в начало появления, вуш пиком на момент, райзер концом на слово. <b>Ни один звук не должен опаздывать за картинкой.</b></p>
+    <button class="copy">Скопировать</button>
+  </div>
+
+  <div class="slip alt">
+    <p class="rubric">шаг 4 · одна дорожка под голос</p>
+    <p class="prompt">Сведи все звуки в одну дорожку через <b>FFmpeg</b>. Голос −14 LUFS, звуки тише голоса на 15–25 дБ, пик не выше −1 дБ. Дорожку звуков сохрани отдельным файлом, чтобы её можно было поправить, не трогая голос.</p>
+    <button class="copy">Скопировать</button>
+  </div>
+
+  <div class="slip">
+    <p class="rubric">шаг 5 · откуда звуки</p>
+    <p class="mini">Возьмите мою подборку из вложения или пусть нейросеть найдёт свои в Openverse: оба промпта в <b>шаге 7</b>.</p>
+  </div>
+</section>
+
+<!-- СКИЛЛЫ ДЛЯ ЗВУКА -->
+<section class="need">
+  <p class="rubric">необходимые инструменты</p>
+  <ul>
+    <li><b><a href="https://github.com/openai/whisper">Whisper</a></b><span>расшифровывает речь с таймкодом каждого слова</span></li>
+    <li><b><a href="https://github.com/FFmpeg/FFmpeg">FFmpeg</a></b><span>сводит звуки в одну дорожку под голос</span></li>
+    <li><b><a href="https://openverse.org">Openverse</a></b><span>открытая библиотека звуков, фильтр по лицензии CC0</span></li>
+  </ul>
+  <div class="slip">
+    <p class="rubric">промпт для установки</p>
+    <p class="prompt">Установи Whisper (на Mac с Apple Silicon лучше mlx-whisper) и FFmpeg. Проверь, что оба работают: расшифруй пробный файл с таймкодами слов. Пришли короткий отчёт: <b>что установлено и что нужно сделать мне</b>.</p>
+    <button class="copy">Скопировать</button>
+  </div>
+</section>
+
+<!-- КАРТА СЕРИИ -->
+<section class="map">
+  <p class="rubric">что вы соберёте за серию</p>
+  <ol>
+    <li data-v="rules"><b>1</b><span>Скилл монтажёра рилс</span><em>«Правила»</em></li>
+    <li data-v="effects"><b>2</b><span>10 эффектов и маска человека</span><em>«Эффекты»</em></li>
+    <li data-v="sound"><b>3</b><span>Звуки по функциям</span><em>«Звук»</em></li>
+  </ol>
+  <p class="note">Инструкция одна на всю серию, а <b>вложения выходят под каждым рилсом по своему слову</b>. Ещё два выпуска получат собственные гайды: как подключить нейросеть к монтажке (слово «MCP») и подборка скиллов для монтажа (слово «Скиллы»).</p>
+</section>
+
+<section class="need">
+  <p class="rubric">что понадобится</p>
+  <ul>
+    <li><b>Claude Code или Codex</b><span>обязательно <b>десктопная</b> версия Claude или ChatGPT</span></li>
+    <li><b>DaVinci Resolve</b><span>я работаю в Studio: в ней нейросеть гарантированно управляет программой</span></li>
+    <li><b>Сырые дубли</b><span>вертикальное видео, где вы говорите в камеру</span></li>
+    <li><b>Полчаса на первый запуск</b><span>всё остальное нейросеть поставит сама</span></li>
+  </ul>
+</section>
+
+<!-- ШАГ 1 -->
+<section class="step r">
+  <img class="art cut from-r slow" src="assets/automaton.png" alt="" style="right:-8px;top:24px;width:150px">
+  <p class="rubric">шаг 1 из 8</p>
+  <h2>Поставьте<br>нейросеть</h2>
+  <p class="lead">Скачайте десктопное приложение <b>Claude</b> и откройте вкладку <b>Code</b> либо приложение <b>ChatGPT</b> с <b>Codex</b>.</p>
+  <p class="warn"><b>Только десктоп.</b> Браузерная версия не видит файлы на вашем компьютере, поэтому смонтировать ничего не сможет.</p>
+</section>
+
+<!-- ШАГ 2 -->
+<section class="step l">
+  <img class="art cut from-l bob" src="assets/scissors.png" alt="" style="left:-10px;top:40px;width:140px">
+  <p class="rubric">шаг 2 из 8</p>
+  <h2>Папка<br>ролика</h2>
+  <p class="lead">Создайте на компьютере папку под рилс, внутри папку <span class="tag">sources</span> и сложите туда <b>все исходники</b>. Дубли можно записывать подряд одним длинным файлом, как делаю я: нейросеть сама их разберёт.</p>
+  <p class="mini"><em>Одна папка равна одному рилсу. Сценарий текстом держите под рукой, он понадобится на шаге 5.</em></p>
+</section>
+
+<!-- ШАГ 3 -->
+<section class="step r">
+  <img class="art cut from-r slow" src="assets/manicule.png" alt="" style="right:-6px;top:30px;width:140px">
+  <p class="rubric">шаг 3 из 8</p>
+  <h2>Покажите<br>папку</h2>
+  <p class="lead">Откройте эту папку в Claude Code или Codex и сразу задайте нейросети <mark>правила игры</mark>.</p>
+  <div class="slip">
+    <p class="rubric">промпт</p>
+    <p class="prompt">Ты мой монтажёр и работаешь только в этой папке. Посмотри файлы в папке sources и пришли список: что за файл, длительность, есть ли звук. <b>Исходники не удаляй и не перезаписывай, каждую новую версию сохраняй под новым именем.</b></p>
+    <button class="copy">Скопировать</button>
+  </div>
+  <p class="mini">Последнее правило спасёт вам нервы: если файл перезаписать, монтажка потеряет его, и проект развалится.</p>
+</section>
+
+<!-- ШАГ 4 -->
+<section class="step l">
+  <img class="art cut from-l slow" src="assets/organ.png" alt="" style="left:-14px;top:30px;width:150px">
+  <p class="rubric">шаг 4 из 8</p>
+  <h2>Скилл<br>монтажёра</h2>
+  <p class="lead">Это <b>дирижёр</b> всей системы. Он ведёт нейросеть по этапам и после каждого <mark>останавливается и ждёт вашего «дальше»</mark>.</p>
+  <div class="slip alt">
+    <p class="rubric">что он делает</p>
+    <ol>
+      <li><b>Расшифровывает</b> запись по словам.</li>
+      <li><b>Находит все дубли</b> каждой фразы и кладёт их стопкой в DaVinci. Вам остаётся выбрать лучший.</li>
+      <li><b>Собирает чистую речь</b>: режет паузы, оговорки и повторы, выравнивает громкость.</li>
+      <li><b>Прячет каждую склейку</b> сменой крупности и держит лицо по центру.</li>
+      <li><b>Ставит субтитры</b> по одному слову отдельным слоем.</li>
+      <li><b>Делает саунд-дизайн</b> по таблице функций.</li>
+      <li><b>Собирает монтаж</b> слоями в DaVinci и принимает правки словами.</li>
+    </ol>
+  </div>
+  <div data-only="rules sound">
+    <div class="slip">
+      <p class="rubric">промпт для установки</p>
+      <p class="prompt">Я скачал архив reels-editor-yuri-zaytsev.zip, он лежит в папке Загрузки. Распакуй его и <b>установи как скилл</b>. Затем подготовь эту папку ролика по скиллу: создай подпапки и файл reel.json, проверь, всё ли нужное установлено, и <b>поставь то, чего не хватает</b>. В конце пришли, что сделано и что нужно сделать мне.</p>
+      <button class="copy">Скопировать</button>
+    </div>
+    <p class="warn"><b>Одна галочка в DaVinci</b>, без неё нейросеть не достучится до программы: Preferences → System → General → External scripting using → <b>Local</b>.</p>
+  </div>
+  <p class="lock" data-lock="rules sound">Скилл выдаётся в выпуске 1 по слову <b>«Правила»</b>.</p>
+</section>
+
+<!-- ШАГ 5 -->
+<section class="step r">
+  <img class="art cut from-r bob" src="assets/acc_cleanspeech.png" alt="" style="right:-18px;top:20px;width:165px">
+  <p class="rubric">шаг 5 из 8</p>
+  <h2>Запустите<br>монтаж</h2>
+  <p class="lead">Вставляете сценарий и даёте старт. Дальше нейросеть монтирует, а вы <b>слушаете дубли и говорите «дальше»</b>.</p>
+  <div class="slip">
+    <p class="rubric">промпт</p>
+    <p class="prompt">Смонтируй рилс по скиллу reels-editor-yuri-zaytsev. Сценарий ниже: запиши его в script.txt, <b>одна фраза на строку, хуки с префиксом HOOK:</b>. Названия и термины из сценария добавь в vocab, чтобы расшифровка их не перепутала. Иди по этапам и после каждого показывай результат.
+
+[вставьте сценарий]</p>
+    <button class="copy">Скопировать</button>
+  </div>
+  <p class="mini"><em>Хуков можно записать несколько.</em> Тело ролика нейросеть соберёт один раз, а версии с разными хуками сделает заменой первой фразы.</p>
+  <div class="capdemo" aria-hidden="true">
+    <span>по слову</span>
+    <img class="orn cut" src="assets/orn_pink.png" alt="">
+    <img class="orn cut" src="assets/orn_blue.png" alt="">
+    <img class="orn cut" src="assets/orn_coral.png" alt="">
+    <img class="orn cut" src="assets/orn_ochre.png" alt="">
+  </div>
+</section>
+
+<!-- ШАГ 6 -->
+<section class="step r">
+  <img class="art cut from-r slow" src="assets/automaton.png" alt="" style="right:-6px;top:10px;width:118px">
+  <p class="rubric">шаг 6 из 8</p>
+  <h2>Эффекты</h2>
+  <p class="lead">Десять моих эффектов для говорящей головы. Скилл сам подберёт их <b>под смысл фраз</b> и покажет кадры до рендера.</p>
+  <div data-only="effects">
+    <div class="slip">
+      <p class="rubric">промпт для установки</p>
+      <p class="prompt">Я скачал архив reels-effects-yuri-zaytsev.zip, он лежит в папке Загрузки. Распакуй его, установи как скилл и проверь, что он работает. Затем добавь эффекты в мой ролик: <b>самые зрелищные в первые секунды, каждый только на ту фразу, смысл которой он показывает</b>. До рендера пришли контакт-лист.</p>
+      <button class="copy">Скопировать</button>
+    </div>
+    <p class="mini">Для орбиты положите в папку graphics логотипы сервисов или обложки своих роликов: <b>со своими картинками</b> эффект выглядит в разы дороже.</p>
+  </div>
+  <p class="lock" data-lock="effects">Эффекты выдаются в выпуске 2 по слову <b>«Эффекты»</b>.</p>
+</section>
+
+<!-- ШАГ 7 -->
+<section class="step r">
+  <img class="art cut from-r bob" src="assets/acc_sound.png" alt="" style="right:-20px;top:4px;width:155px">
+  <p class="rubric">шаг 7 из 8</p>
+  <h2>Саунд&#8209;дизайн</h2>
+  <p class="lead">У каждого события на экране <mark>своя функция и свой звук</mark>.</p>
+  <div class="slip alt">
+    <p class="rubric">таблица звуков</p>
+    <ol>
+      <li>Что-то появилось: <b>клик</b></li>
+      <li>Склейка: <b>щелчок затвора</b></li>
+      <li>Всплывает плашка: <b>поп</b></li>
+      <li>Перед важным моментом: <b>райзер</b></li>
+      <li>Наезд камеры: <b>вуш</b></li>
+      <li>Печатается текст: <b>клавиатура</b></li>
+      <li>Бумага и вырезки: <b>шорох бумаги</b></li>
+    </ol>
+  </div>
+  <p class="warn"><b>Главное правило: звуков вдвое меньше, чем хочется.</b> Звук ставится только там, где у него есть причина, иначе ролик превращается в шум.</p>
+  <div data-only="sound">
+    <div class="slip">
+      <p class="rubric">промпт: звуки через Openverse</p>
+      <p class="prompt">Найди звуки для монтажа в открытой библиотеке Openverse (API: https://api.openverse.org/v1/audio/, проект: https://github.com/WordPress/openverse). Бери <b>только лицензию CC0</b>. Нужно по 3–5 коротких файлов на функцию: click, shutter, pop, riser, whoosh, keyboard, paper. Сначала пришли список с прослушкой, после моего «да» скачай в sounds/&lt;функция&gt;/ и запиши в sounds/LICENSES.txt название, автора, ссылку и лицензию каждого файла.</p>
+      <button class="copy">Скопировать</button>
+    </div>
+    <div class="slip alt">
+      <p class="rubric">промпт: моя подборка</p>
+      <p class="prompt">Я скачал архив zvuki-yuri-zaytsev.zip, он лежит в папке Загрузки. Распакуй его и положи папку sounds в папку этого ролика, сохранив подпапки по функциям. Составь список событий на экране с причиной у каждого и поставь звуки по скиллу: <b>вдвое реже, чем хочется, без тяжёлых бумов, тише голоса</b>. Пришли список событий до сведения.</p>
+      <button class="copy">Скопировать</button>
+    </div>
+  </div>
+  <p class="lock" data-lock="sound">Подборка звуков и промпт для поиска новых выдаются в выпуске 3 по слову <b>«Звук»</b>.</p>
+</section>
+
+<!-- ШАГ 8 -->
+<section class="step l" style="padding-top:210px">
+  <img class="art cut from-l slow" src="assets/yuri_chair_final.png" alt="" style="left:-24px;top:-6px;width:175px">
+  <p class="rubric">шаг 8 из 8</p>
+  <h2>Правки<br>словами</h2>
+  <p class="lead" style="max-width:none">Открываете таймлайн в DaVinci и <b>голосом или текстом</b> говорите, что поменять: шрифт, место субтитров, другой дубль. Пока нейросеть перерендеривает, <em>можно спокойно пить чай</em>.</p>
+  <div class="slip">
+    <p class="rubric">промпт</p>
+    <p class="prompt">Я буду давать правки обычными словами. Перед каждой правкой назови слой, который она меняет, подними номер версии, <b>перерендери только этот слой</b> и собери новый таймлайн. Старые версии не трогай. После правки пришли стоп-кадры до и после.</p>
+    <button class="copy">Скопировать</button>
+  </div>
+  <p class="warn"><b>Финальный рендер запускаете вы</b>, когда монтаж нравится целиком. До этого всё живёт таймлайнами в DaVinci, и любую версию можно вернуть.</p>
+</section>
+
+<!-- ФИНАЛ -->
+<section class="end">
+  <img class="art cut bell from-top bob" src="assets/acc_subscribe.png" alt="">
+  <p class="rubric">дальше</p>
+  <h2>Следующий<br>выпуск</h2>
+  <p class="lead" style="max-width:17em">Каждое вложение серии выходит под своим рилсом. <b>Подпишитесь, чтобы меня не потерять.</b></p>
+  <a class="btn" href="https://instagram.com/directorzaytsev">Смотреть в Instagram</a>
+  <p class="links">Вопросы пишите в <a href="https://t.me/director_zaytsev_ai">бота</a>.</p>
+</section>
+</main>
+<script>
+/* вариант выпуска: ?v=rules|effects|sound переопределяет вшитый */
+const qv=new URLSearchParams(location.search).get('v');
+if(['rules','effects','sound'].includes(qv)) document.documentElement.dataset.v=qv;
+const V=document.documentElement.dataset.v;
+document.querySelectorAll('.map li').forEach(li=>li.classList.toggle('here',li.dataset.v===V));
+/* ссылки на архивы: впишите после загрузки на файлообменник */
+const LINKS={editor:'https://drive.google.com/file/d/1CsLdmBJrp3N_nDPSCVcQ2QzgWJU1pAq_/view?usp=sharing',effects:'https://drive.google.com/file/d/1iOIBHZN18zIYFshxuye4f7DazJMmrUN3/view?usp=sharing',sounds:'https://drive.google.com/file/d/1AbYWOENGkZO0gV_Tyx_m5RTOTQyLV5dk/view?usp=sharing'};
+document.querySelectorAll('[data-link]').forEach(a=>{const u=LINKS[a.dataset.link];if(u){a.href=u;a.removeAttribute('aria-disabled');}});
+/* отметка открытия гайда для статистики бота: код из ссылки ?c=... */
+const oc=new URLSearchParams(location.search).get('c');
+if(oc&&/^[a-z0-9]{4,32}$/.test(oc)){try{fetch('https://directorz-bot.directorz-bot.workers.dev/o?g=sound&c='+oc,{mode:'no-cors',keepalive:true}).catch(()=>{});}catch(e){}}
+/* копирование */
+document.querySelectorAll('.copy').forEach(b=>b.addEventListener('click',()=>{
+  const t=b.parentElement.querySelector('.prompt').innerText;
+  try{navigator.clipboard.writeText(t).catch(()=>{});}catch(e){}
+  b.textContent='Скопировано';setTimeout(()=>b.textContent='Скопировать',1800);
+  const tg=window.Telegram&&Telegram.WebApp;tg&&tg.HapticFeedback&&tg.HapticFeedback.notificationOccurred('success');
+}));
+/* вырезки появляются с прокруткой и дышат */
+const io=new IntersectionObserver(es=>es.forEach(e=>{
+  if(!e.isIntersecting)return;const el=e.target;el.classList.add('in');io.unobserve(el);
+  el.addEventListener('transitionend',()=>el.classList.add('live'),{once:true});
+}),{threshold:.25});
+document.querySelectorAll('.cut:not(.orn)').forEach(el=>io.observe(el));
+/* орнаменты вокруг слова меняются местами раз в 1,8 с */
+const demo=document.querySelector('.capdemo'),orns=[...demo.querySelectorAll('.orn')];
+const spots=[[-4,8],[62,4],[2,64],[66,70],[30,-6],[34,80]];let k=0;
+function place(){const w=demo.clientWidth;orns.forEach((o,i)=>{const s=spots[(i*2+k)%spots.length];
+  o.style.left=(w/2-120+s[0]*3.4)+'px';o.style.top=(s[1]*1.3)+'px';});k++;}
+new IntersectionObserver(es=>{if(es[0].isIntersecting){orns.forEach(o=>o.classList.add('in','live'));place();
+  if(!matchMedia('(prefers-reduced-motion: reduce)').matches)setInterval(place,1800);}},{threshold:.4}).observe(demo);
+/* Telegram Mini App */
+window.tgReady=function(){const tg=window.Telegram&&Telegram.WebApp;
+  if(tg&&tg.initData){tg.ready();tg.expand();tg.setHeaderColor&&tg.setHeaderColor('#EAE3D2');tg.setBackgroundColor&&tg.setBackgroundColor('#EAE3D2');}};
+window.tgReady();
+</script>
+</body>
+</html>
